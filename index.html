@@ -903,6 +903,22 @@ p b,p strong{font-weight:700}
 .h2o .mq-t span.mq-word{font-size:calc(28px * var(--mqs,1))}
 .mq-t span i{align-self:flex-end;margin-bottom:2px}
 @media (max-width:700px){:root{--mqs:.7}}
+
+/* ===== G2 (continuous-curvature) corners ===== */
+@supports (corner-shape: squircle){
+ .gl-card,.notif,.glass,.ct,.geo-note,.bx-tip{border-radius:24px;corner-shape:squircle}
+ .oem-frame,.ph-media,.sc,#pricing .phases>div{border-radius:38px;corner-shape:squircle}
+ .nums-media,.rep a,.fc-img,.chx .hc{border-radius:32px;corner-shape:squircle}
+ .hc-img,.acc a,.notch,.ld{border-radius:27px;corner-shape:squircle}
+ .mini,.ar,.ok{border-radius:19px;corner-shape:squircle}
+ .stair .bar,.float-img{border-radius:22px;corner-shape:squircle}
+ .bn{border-radius:30px;corner-shape:squircle}
+ .phone{border-radius:64px;corner-shape:squircle}
+ .s-store .srch{border-radius:16px;corner-shape:squircle}
+ .ar .ai{border-radius:15px;corner-shape:squircle}
+ .notif .ai{border-radius:12px;corner-shape:squircle}
+ .ga div{border-radius:18px;corner-shape:squircle}
+}
 </style></head><body>
 <div class="grain" aria-hidden="true"></div><div class="cursor" aria-hidden="true"></div>
 <header class="hdr"><div class="hdr-bg"></div><div class="w hdr-in">
@@ -1190,6 +1206,24 @@ if(hclip&&G&&ST&&!reduce&&desk()){ G.fromTo(hclip,{clipPath:"inset(0% 0% 0% 0% r
 /* ---------------- videos: play only in view ---------------- */
 const vio=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target; if(e.isIntersecting){ if(!reduce){ const p=v.play(); p&&p.catch(()=>{}); } } else v.pause(); }),{threshold:.15});
 $$("video").forEach(v=>{ v.muted=true; v.playsInline=true; vio.observe(v); });
+
+
+/* ---------------- G2 corners fallback (browsers without corner-shape) ---------------- */
+(()=>{ if(window.CSS&&CSS.supports&&CSS.supports("corner-shape","squircle")) return;
+  if(!(window.CSS&&CSS.supports&&CSS.supports("clip-path","path('M0 0 L1 0 L1 1 Z')"))) return;
+  const R=Math.PI/180, SM=.6;
+  const corner=(r,budget)=>{ let s=SM, p=(1+s)*r; if(p>budget){ s=Math.max(0,Math.min(s,budget/r-1)); p=Math.min(p,budget); }
+    const arcM=90*(1-s), arc=Math.sin(arcM/2*R)*r*Math.SQRT2, al=(90-arcM)/2, p34=r*Math.tan(al/2*R), be=45*s, c=p34*Math.cos(be*R), d=c*Math.tan(be*R), b=(p-arc-c-d)/3, a=2*b; return {a,b,c,d,p,arc,r}; };
+  const f=n=>+n.toFixed(2);
+  const path=(w,h,r)=>{ const q=corner(r,Math.min(w,h)/2), {a,b,c,d,p,arc}=q, s=a+b+c;
+    return `M ${f(w-p)} 0 c ${f(a)} 0 ${f(a+b)} 0 ${f(s)} ${f(d)} a ${r} ${r} 0 0 1 ${f(arc)} ${f(arc)} c ${f(d)} ${f(c)} ${f(d)} ${f(b+c)} ${f(d)} ${f(s)} `+
+      `L ${w} ${f(h-p)} c 0 ${f(a)} 0 ${f(a+b)} ${f(-d)} ${f(s)} a ${r} ${r} 0 0 1 ${f(-arc)} ${f(arc)} c ${f(-c)} ${f(d)} ${f(-(b+c))} ${f(d)} ${f(-s)} ${f(d)} `+
+      `L ${f(p)} ${h} c ${f(-a)} 0 ${f(-(a+b))} 0 ${f(-s)} ${f(-d)} a ${r} ${r} 0 0 1 ${f(-arc)} ${f(-arc)} c ${f(-d)} ${f(-c)} ${f(-d)} ${f(-(b+c))} ${f(-d)} ${f(-s)} `+
+      `L 0 ${f(p)} c 0 ${f(-a)} 0 ${f(-(a+b))} ${f(d)} ${f(-s)} a ${r} ${r} 0 0 1 ${f(arc)} ${f(-arc)} c ${f(c)} ${f(-d)} ${f(b+c)} ${f(-d)} ${f(s)} ${f(-d)} Z`; };
+  const els=$$(".nums-media,.fc-img,.chx .hc,.hc-img,.ph-media,.oem-frame,.sc,.rep a,.float-img,.phone,.ld,.ct,.gl-card,.notif,.mini,.bn").filter(e=>{ const cs=getComputedStyle(e); return parseFloat(cs.borderTopLeftRadius)>=8 && parseFloat(cs.borderTopWidth)===0 && cs.clipPath==="none" && cs.boxShadow==="none"; });
+  const apply=e=>{ const w=e.offsetWidth, h=e.offsetHeight; if(!w||!h) return; const r=parseFloat(getComputedStyle(e).borderTopLeftRadius); e.style.clipPath=`path('${path(w,h,Math.min(r,w/2,h/2))}')`; };
+  const ro=new ResizeObserver(es=>es.forEach(x=>apply(x.target))); els.forEach(e=>{ apply(e); ro.observe(e); });
+})();
 
 /* ---------------- word reveal ---------------- */
 $$(".words").forEach(p=>{
