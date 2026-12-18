@@ -868,6 +868,31 @@ a.hc p{padding-right:48px}
 .bx-tip b{display:block;font-size:1.15rem;letter-spacing:-.02em;margin:6px 0 8px}
 .bx-tip p{font-size:.88rem;line-height:1.5;color:var(--fg-2);margin:0}
 
+
+/* ===== persistent header ===== */
+.hdr.hide{transform:none}
+/* ===== numbers fold fits one screen (desktop) ===== */
+@media (min-width:901px){
+ .nums{padding-top:clamp(56px,9vh,110px)!important;padding-bottom:clamp(40px,7vh,90px)!important}
+ .nums-grid{align-items:center}
+ .nums-media{aspect-ratio:auto;height:min(calc(100svh - 190px),760px);top:96px}
+ .nums h2{font-size:clamp(2.2rem,min(4.2vw,7vh),4.4rem)!important;margin:0 0 clamp(14px,2.6vh,30px)!important}
+ .num-row{padding-block:clamp(10px,1.9vh,24px);align-items:center}
+ .num-row .n{font-size:clamp(2.8rem,min(6.2vw,10.5vh),7rem)}
+ .num-row p{padding-bottom:0}
+ .nums .src{margin-top:clamp(8px,1.4vh,16px)}
+}
+/* ===== one type system for body copy ===== */
+:root{--t-lead:clamp(1.0625rem,1.2vw,1.25rem);--t-body:1rem;--t-small:.875rem;--t-label:.75rem}
+p{font-weight:400}
+p b,p strong{font-weight:700}
+.big-p,.hero-foot p,.h2o-row p,.ph-meta p,.vband-foot p,.cta-row p,.sc-txt p,.faq p,.ps-steps .st p,.cs-side p,.hz-head .big-p,.ph3-head p,.bx-step p{font-size:var(--t-lead)!important;line-height:1.55;font-weight:400;letter-spacing:0}
+.hc p,.chx .hc p,.bn p,.hl-row p,.cols p,.tl p,.acc .full p,.fc-d,.num-row p,.ct-meta span,.ci p,.gl-card p,.rep p,.event p,.st p,.cards p,.phases span,.job p{font-size:var(--t-body)!important;line-height:1.55;font-weight:400;letter-spacing:0}
+.bx-tip p,.ft p,.ft li,.ft a,.ph-meta .lab+p,.clk span{font-size:var(--t-small)!important;line-height:1.5}
+.lab,.tag,.hc-img .tag,.crumbs,.cs-count,.ft h6,.vs .k,.src,.rep .k,.cols .k,.glass .lab,.hl-row .i,.ps-steps .st .i,.fld label,.bx-tip i,.nums-media figcaption,.sc .num,.event .when,.bx-core small,.clk-st{font-size:var(--t-label)!important;font-weight:600!important;letter-spacing:.02em!important}
+.hc h3,.bx-step h3,.bn h3,.cols b,.tl b,.hl-row h3,.st h3,.job h3,.fc-name,.cs-side .cl{font-weight:700!important;letter-spacing:-.03em}
+.hc h3,.bx-step h3,.bn h3,.hl-row h3,.st h3,.job h3{font-size:clamp(1.3rem,1.7vw,1.8rem)!important;line-height:1.15}
+@media (max-width:640px){:root{--t-lead:1.0625rem;--t-body:.975rem}}
 </style></head><body><div class="grain" aria-hidden="true"></div><div class="cursor" aria-hidden="true"></div>
 <header class="hdr"><div class="hdr-bg"></div><div class="w hdr-in">
   <a class="logo" href="index.html" aria-label="Admattic home"><img src="brand/admattic-red.png" alt="Admattic" width="160" height="21"></a>
@@ -1109,7 +1134,7 @@ $$(".words").forEach(p=>{
   const walk=n=>{ [...n.childNodes].forEach(c=>{ if(c.nodeType===3){ const f=document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w=>{ if(!w) return; if(/^\s+$/.test(w)) f.appendChild(document.createTextNode(w)); else { const s=document.createElement("span"); s.className="wd"; s.textContent=w; f.appendChild(s);} }); c.replaceWith(f);} else if(c.nodeType===1) walk(c); }); };
   walk(p); const ws=$$(".wd",p);
   if(reduce||!ST){ ws.forEach(w=>w.classList.add("on")); return; }
-  ST.create({trigger:p,start:"top 80%",end:"bottom 45%",scrub:true,onUpdate:s=>{ const n=Math.round(s.progress*ws.length); ws.forEach((w,i)=>w.classList.toggle("on",i<n)); }});
+  ST.create({trigger:p,start:"top 85%",end:"center 52%",scrub:true,onUpdate:s=>{ const n=Math.round(s.progress*ws.length); ws.forEach((w,i)=>w.classList.toggle("on",i<n)); }});
 });
 
 /* ---------------- counters ---------------- */
